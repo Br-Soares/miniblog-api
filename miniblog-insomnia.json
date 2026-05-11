@@ -1,0 +1,263 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-05-02",
+  "__export_source": "insomnia.desktop.app",
+  "resources": [
+    {
+      "_id": "wrk_miniblog",
+      "_type": "workspace",
+      "name": "MiniBlog API",
+      "description": "Trabalho Prático 1 - DAW - Universidade do Mindelo"
+    },
+    {
+      "_id": "env_miniblog_base",
+      "_type": "environment",
+      "parentId": "wrk_miniblog",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3000",
+        "token": "cola-aqui-o-token-apos-login"
+      }
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "parentId": "wrk_miniblog",
+      "name": "🔐 Auth"
+    },
+    {
+      "_id": "fld_articles",
+      "_type": "request_group",
+      "parentId": "wrk_miniblog",
+      "name": "📝 Artigos"
+    },
+    {
+      "_id": "fld_categories",
+      "_type": "request_group",
+      "parentId": "wrk_miniblog",
+      "name": "🗂️ Categorias"
+    },
+    {
+      "_id": "fld_errors",
+      "_type": "request_group",
+      "parentId": "wrk_miniblog",
+      "name": "❌ Testes de Erro"
+    },
+    {
+      "_id": "req_register",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Criar conta (Register)",
+      "method": "POST",
+      "url": "{{ base_url }}/api/auth/register",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Bruno\",\n  \"email\": \"bruno@miniblog.cv\",\n  \"password\": \"123456\"\n}"
+      }
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Login",
+      "method": "POST",
+      "url": "{{ base_url }}/api/auth/login",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"bruno@miniblog.cv\",\n  \"password\": \"123456\"\n}"
+      }
+    },
+    {
+      "_id": "req_me",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Ver perfil (Me)",
+      "method": "GET",
+      "url": "{{ base_url }}/api/auth/me",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": { "mimeType": "application/json", "text": "" }
+    },
+    {
+      "_id": "req_articles_list",
+      "_type": "request",
+      "parentId": "fld_articles",
+      "name": "Listar todos os artigos",
+      "method": "GET",
+      "url": "{{ base_url }}/api/articles",
+      "headers": [],
+      "body": { "mimeType": "application/json", "text": "" }
+    },
+    {
+      "_id": "req_articles_filter",
+      "_type": "request",
+      "parentId": "fld_articles",
+      "name": "Filtrar por categoria (Viagens)",
+      "method": "GET",
+      "url": "{{ base_url }}/api/articles?categoriaId=c1",
+      "headers": [],
+      "body": { "mimeType": "application/json", "text": "" }
+    },
+    {
+      "_id": "req_article_single",
+      "_type": "request",
+      "parentId": "fld_articles",
+      "name": "Ver artigo por ID",
+      "method": "GET",
+      "url": "{{ base_url }}/api/articles/a1",
+      "headers": [],
+      "body": { "mimeType": "application/json", "text": "" }
+    },
+    {
+      "_id": "req_article_create",
+      "_type": "request",
+      "parentId": "fld_articles",
+      "name": "Criar artigo 🔒",
+      "method": "POST",
+      "url": "{{ base_url }}/api/articles",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"A minha viagem ao Fogo\",\n  \"conteudo\": \"O Fogo é uma ilha incrível com o seu vulcão imponente. A paisagem de lava negra contrasta com as vinhas verdes e as casas brancas da Cha das Caldeiras.\",\n  \"categoriaId\": \"c1\"\n}"
+      }
+    },
+    {
+      "_id": "req_article_update",
+      "_type": "request",
+      "parentId": "fld_articles",
+      "name": "Editar artigo 🔒",
+      "method": "PUT",
+      "url": "{{ base_url }}/api/articles/a1",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Título atualizado\",\n  \"conteudo\": \"Conteúdo atualizado aqui.\",\n  \"categoriaId\": \"c1\"\n}"
+      }
+    },
+    {
+      "_id": "req_article_delete",
+      "_type": "request",
+      "parentId": "fld_articles",
+      "name": "Apagar artigo 🔒",
+      "method": "DELETE",
+      "url": "{{ base_url }}/api/articles/a1",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": { "mimeType": "application/json", "text": "" }
+    },
+    {
+      "_id": "req_cat_list",
+      "_type": "request",
+      "parentId": "fld_categories",
+      "name": "Listar categorias",
+      "method": "GET",
+      "url": "{{ base_url }}/api/categories",
+      "headers": [],
+      "body": { "mimeType": "application/json", "text": "" }
+    },
+    {
+      "_id": "req_cat_create",
+      "_type": "request",
+      "parentId": "fld_categories",
+      "name": "Criar categoria 🔒",
+      "method": "POST",
+      "url": "{{ base_url }}/api/categories",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Música\"\n}"
+      }
+    },
+    {
+      "_id": "req_err_no_token",
+      "_type": "request",
+      "parentId": "fld_errors",
+      "name": "POST sem token → 401",
+      "method": "POST",
+      "url": "{{ base_url }}/api/articles",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Teste sem token\",\n  \"conteudo\": \"Texto qualquer aqui.\",\n  \"categoriaId\": \"c1\"\n}"
+      }
+    },
+    {
+      "_id": "req_err_bad_token",
+      "_type": "request",
+      "parentId": "fld_errors",
+      "name": "POST token inválido → 403",
+      "method": "POST",
+      "url": "{{ base_url }}/api/articles",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer token-completamente-falso" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Teste token falso\",\n  \"conteudo\": \"Texto qualquer aqui.\",\n  \"categoriaId\": \"c1\"\n}"
+      }
+    },
+    {
+      "_id": "req_err_too_long",
+      "_type": "request",
+      "parentId": "fld_errors",
+      "name": "Artigo com +300 palavras → 400",
+      "method": "POST",
+      "url": "{{ base_url }}/api/articles",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Texto demasiado longo\",\n  \"conteudo\": \"palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra\",\n  \"categoriaId\": \"c1\"\n}"
+      }
+    },
+    {
+      "_id": "req_err_missing_fields",
+      "_type": "request",
+      "parentId": "fld_errors",
+      "name": "Campos em falta → 400",
+      "method": "POST",
+      "url": "{{ base_url }}/api/articles",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"\"\n}"
+      }
+    },
+    {
+      "_id": "req_err_404",
+      "_type": "request",
+      "parentId": "fld_errors",
+      "name": "Artigo inexistente → 404",
+      "method": "GET",
+      "url": "{{ base_url }}/api/articles/id-que-nao-existe",
+      "headers": [],
+      "body": { "mimeType": "application/json", "text": "" }
+    }
+  ]
+}
